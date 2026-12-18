@@ -87,7 +87,14 @@ try {
   await login("user@example.org", true);
   await click("Главная");
   await click("Туры");
-  await page.getByPlaceholder("Страна или название тура").fill("Рим");
+  await page.goto(base + "/tours?meal=all&stars=5&max=160000");
+  await expect(page.locator(".tour")).toHaveCount(1);
+  await expect(page.locator(".tour")).toContainText("Coral Lagoon Resort");
+  await page.getByLabel("Цена до", { exact: true }).fill("120000");
+  await expect(page.locator(".tour")).toHaveCount(0);
+  await click("Сбросить всё");
+  await expect(page.locator(".tour")).toHaveCount(7);
+  await page.getByPlaceholder("Страна, отель или тур").fill("Рим");
   await click("Рим");
   await page.locator("input[type=date]").fill("2099-01-01");
   await click("Забронировать");

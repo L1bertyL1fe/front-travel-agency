@@ -1,0 +1,33 @@
+.filters {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1.5fr auto;
+  align-items: end;
+  gap: 14px;
+  margin: 18px 0;
+}
+.filters label {
+  font-size: 14px;
+  color: #42546b;
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+}
+.filters .ant-input-number,
+.filters .ant-select {
+  width: 100%;
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filters button {
+    justify-self: start;
+    padding: 0;
+  }
+}
+@media (max-width: 480px) {
+  .filters label:nth-child(n + 3) {
+    grid-column: span 2;
+  }
+}

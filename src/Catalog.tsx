@@ -1,5 +1,6 @@
+import Filters, { useFilters, matches } from "./Filters";
 import Package, { guests } from "./Package";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button, Empty, Input, Spin, Alert } from "antd";
 import { EnvironmentOutlined, SearchOutlined } from "@ant-design/icons";
 import { useData } from "./api";
@@ -7,36 +8,40 @@ import { type Tour, price, fallback } from "./models";
 import "./catalog.css";
 export default function Catalog({ home = false }: { home?: boolean }) {
   const { data, error, refresh } = useData<Tour[]>("/tours");
-  const [params, set] = useSearchParams();
+  const { params, update } = useFilters();
   const q = params.get("q") || "";
   const nav = useNavigate();
   const list = home
     ? data?.slice(0, 3)
-    : data?.filter((t) =>
-        (t.country + " " + t.title)
-          .toLowerCase()
-          .includes(q.trim().toLowerCase()),
-      );
+    : data?.filter((t) => matches(t, params));
   const search = (
     <form
       className="search"
       onSubmit={(e) => {
         e.preventDefault();
-        nav("/tours?q=" + encodeURIComponent(q));
+        if (home) nav("/tours?" + params.toString());
       }}
     >
       <Input
         variant="borderless"
         prefix={<EnvironmentOutlined />}
-        placeholder="Страна или название тура"
+        placeholder="Страна, отель или тур"
         allowClear
         value={q}
-        onChange={(e) =>
-          set(e.target.value ? { q: e.target.value } : {}, { replace: true })
-        }
+        onChange={(e) => update("q", e.target.value)}
       />
-      <Button type="primary" icon={<SearchOutlined />} htmlType="submit">
-        Найти тур
+      <Button
+        type="primary"
+        icon={<SearchOutlined />}
+        htmlType="submit"
+        onClick={() => {
+          if (!home)
+            document
+              .querySelector(".grid,.ant-empty")
+              ?.scrollIntoView({ behavior: "smooth" });
+        }}
+      >
+        {home ? "Найти тур" : "Найдено: " + (list?.length ?? 0)}
       </Button>
     </form>
   );
@@ -63,6 +68,7 @@ export default function Catalog({ home = false }: { home?: boolean }) {
           {search}
         </>
       )}
+      {!home && <Filters />}
       {error ? (
         <Alert
           type="error"
@@ -74,7 +80,9 @@ export default function Catalog({ home = false }: { home?: boolean }) {
       ) : !list.length ? (
         <Empty
           description={
-            q ? "Попробуйте другой запрос" : "Пока нет доступных туров"
+            data?.length
+              ? "Туры не найдены. Измените условия поиска"
+              : "Пока нет доступных туров"
           }
         />
       ) : (
