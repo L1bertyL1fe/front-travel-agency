@@ -1,3 +1,4 @@
+import Orders from "./Orders";
 import {
   Button,
   Form,
@@ -17,7 +18,12 @@ export default function Admin() {
   return (
     <>
       <h1>Управление</h1>
-      <Tabs items={[{ key: "tours", label: "Туры", children: <Tours /> }]} />
+      <Tabs
+        items={[
+          { key: "tours", label: "Туры", children: <Tours /> },
+          { key: "orders", label: "Бронирования", children: <Orders /> },
+        ]}
+      />
     </>
   );
 }
