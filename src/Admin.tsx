@@ -1,3 +1,4 @@
+import { demo } from "./demo";
 import Orders from "./Orders";
 import {
   Button,
@@ -36,6 +37,23 @@ function Tours() {
       <Button type="primary" onClick={() => set({})}>
         Добавить тур
       </Button>
+      {data?.length === 0 && (
+        <Button
+          disabled={busy}
+          style={{ margin: 8 }}
+          onClick={() =>
+            run(async () => {
+              try {
+                for (const tour of demo) await api.post("/tours", tour);
+              } finally {
+                refresh();
+              }
+            })
+          }
+        >
+          Добавить 6 примеров
+        </Button>
+      )}
       {error ? (
         <Alert
           message={error}
