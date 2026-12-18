@@ -1,0 +1,10 @@
+.grid.detail {
+  grid-template-columns: 2fr 1fr;
+  align-items: start;
+  margin-bottom: 32px;
+}
+@media (max-width: 740px) {
+  .grid.detail {
+    grid-template-columns: 1fr;
+  }
+}

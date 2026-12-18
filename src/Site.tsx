@@ -14,6 +14,7 @@ import { account } from "./api";
 import Login from "./Login";
 import "./style.css";
 import Catalog from "./Catalog";
+import Details from "./Details";
 // pages
 export default observer(function Site() {
   const user = account.session?.user;
@@ -55,6 +56,7 @@ export default observer(function Site() {
           />
           <Route path="/" element={<Catalog home />} />
           <Route path="/tours" element={<Catalog />} />
+          <Route path="/tours/:id" element={<Details />} />
           <Route
             path="*"
             element={
