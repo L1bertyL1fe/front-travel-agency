@@ -16,6 +16,7 @@ import "./style.css";
 import Catalog from "./Catalog";
 import Details from "./Details";
 import Profile from "./Profile";
+import Admin from "./Admin";
 
 export default observer(function Site() {
   const user = account.session?.user;
@@ -63,6 +64,10 @@ export default observer(function Site() {
           <Route path="/tours" element={<Catalog />} />
           <Route path="/tours/:id" element={<Details />} />
 
+          <Route
+            path="/admin"
+            element={user?.admin ? <Admin /> : <Navigate to="/" replace />}
+          />
           <Route
             path="*"
             element={
