@@ -19,7 +19,9 @@ import Details from "./Details";
 export default observer(function Site() {
   const user = account.session?.user;
   const { pathname } = useLocation();
-  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
   return (
     <>
       <header>
