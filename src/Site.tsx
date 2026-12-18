@@ -13,6 +13,7 @@ import { useEffect } from "react";
 import { account } from "./api";
 import Login from "./Login";
 import "./style.css";
+import Catalog from "./Catalog";
 // pages
 export default observer(function Site() {
   const user = account.session?.user;
@@ -48,11 +49,12 @@ export default observer(function Site() {
             path="/login"
             element={user ? <Navigate to="/profile" replace /> : <Login />}
           />
-          <Route path="/" element={<Navigate to="/login" replace />} />
           <Route
             path="/profile"
             element={user ? <h2>{user.email}</h2> : <Navigate to="/login" />}
           />
+          <Route path="/" element={<Catalog home />} />
+          <Route path="/tours" element={<Catalog />} />
           <Route
             path="*"
             element={

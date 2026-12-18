@@ -1,0 +1,84 @@
+.hero {
+  border-radius: 26px;
+  background:
+    linear-gradient(90deg, #031933a8, transparent),
+    url(/lake.jpg) center 55% / cover;
+  padding: clamp(28px, 6vw, 82px) 5%;
+  margin-bottom: 40px;
+}
+.hero h1 {
+  color: white;
+  font-size: clamp(36px, 5.4vw, 72px);
+  line-height: 1.04;
+  margin-bottom: 36px;
+}
+.search {
+  display: flex;
+  padding: 7px;
+  background: white;
+  border-radius: 16px;
+  max-width: 570px;
+  box-shadow: 0 6px 24px #0f24451a;
+}
+.search .ant-input-prefix {
+  color: #1261eb;
+  font-size: 20px;
+  margin-right: 10px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin-top: 22px;
+}
+.tour {
+  border-radius: 20px;
+  overflow: hidden;
+  background: white;
+  color: #14233a;
+  box-shadow: 0 4px 20px #16365e0b;
+  transition: 0.2s;
+}
+.tour:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 26px #14233a16;
+}
+.tour img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+.tour div {
+  padding: 20px;
+}
+.tour h3 {
+  margin: 9px 0 16px;
+}
+.tour b {
+  font-size: 21px;
+  color: #1261eb;
+}
+main {
+  overflow-wrap: anywhere;
+}
+.ant-empty,
+.ant-alert {
+  margin-top: 24px;
+}
+@media (max-width: 850px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .search {
+    flex-direction: column;
+  }
+  .hero {
+    padding-block: 52px;
+  }
+}

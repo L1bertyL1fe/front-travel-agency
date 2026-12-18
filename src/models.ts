@@ -1,0 +1,30 @@
+export type Review = { id: number; rating: number; text: string };
+export type Tour = {
+  id: number;
+  title: string;
+  country: string;
+  image: string;
+  description: string;
+  price: number;
+};
+export type Booking = {
+  id: number;
+  date: string;
+  status: "PENDING" | "CONFIRMED" | "CANCELLED" | "COMPLETED";
+  price: number;
+  tour: Tour;
+  review: Review | null;
+  user?: { email: string };
+};
+export const labels = {
+  PENDING: "На рассмотрении",
+  CONFIRMED: "Подтверждено",
+  COMPLETED: "Завершено",
+  CANCELLED: "Отменено",
+};
+export const price = (n: number) => n.toLocaleString("ru-RU") + " ₽";
+export const date = (s: string) =>
+  new Date(s).toLocaleDateString("ru-RU", { timeZone: "UTC" });
+export function fallback(e: { currentTarget: HTMLImageElement }) {
+  e.currentTarget.src = "/lake.jpg";
+}
