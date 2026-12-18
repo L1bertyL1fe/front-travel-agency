@@ -43,5 +43,5 @@ export const price = (n: number) => n.toLocaleString("ru-RU") + " ₽";
 export const date = (s: string) =>
   new Date(s).toLocaleDateString("ru-RU", { timeZone: "UTC" });
 export function fallback(e: { currentTarget: HTMLImageElement }) {
-  e.currentTarget.src = "/lake.jpg";
+  e.currentTarget.src = import.meta.env.BASE_URL + "lake.jpg";
 }

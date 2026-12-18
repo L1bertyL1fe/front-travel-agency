@@ -1,3 +1,4 @@
+import { catalogOnly } from "./api";
 import Package, { guests } from "./Package";
 import "./detail.css";
 import { Link, useParams, useNavigate } from "react-router-dom";
@@ -46,7 +47,9 @@ export default function Details() {
             {price(t.price)} <small>{guests(t.adults)}</small>
           </h2>
           <Package tour={t} />
-          {account.session ? (
+          {catalogOnly ? (
+            <small>Демонстрационный каталог. Бронирование недоступно.</small>
+          ) : account.session ? (
             <Form
               layout="vertical"
               onFinish={({ date }) =>

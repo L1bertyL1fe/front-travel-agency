@@ -1,3 +1,4 @@
+import { catalogOnly } from "./api";
 import {
   Link,
   NavLink,
@@ -35,9 +36,13 @@ export default observer(function Site() {
           <NavLink to="/">Главная</NavLink>
           <NavLink to="/tours">Туры</NavLink>
           {user?.admin && <NavLink to="/admin">Управление</NavLink>}
-          <Link className="account" to={user ? "/profile" : "/login"}>
-            <UserOutlined /> {user ? "Мои поездки" : "Войти"}
-          </Link>
+          {catalogOnly ? (
+            <span className="account">Демо-каталог</span>
+          ) : (
+            <Link className="account" to={user ? "/profile" : "/login"}>
+              <UserOutlined /> {user ? "Мои поездки" : "Войти"}
+            </Link>
+          )}
           {user && (
             <Button
               aria-label="Выйти"
@@ -50,10 +55,14 @@ export default observer(function Site() {
       </header>
       <main>
         <Routes>
-          <Route
-            path="/login"
-            element={user ? <Navigate to="/profile" replace /> : <Login />}
-          />
+          {catalogOnly ? (
+            <Route path="/login" element={<Navigate to="/" replace />} />
+          ) : (
+            <Route
+              path="/login"
+              element={user ? <Navigate to="/profile" replace /> : <Login />}
+            />
+          )}
           <Route
             path="/profile"
             element={

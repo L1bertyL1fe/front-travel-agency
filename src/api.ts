@@ -20,7 +20,10 @@ class Account {
   }
 }
 export const account = new Account();
-export const api = axios.create({ baseURL: "/api", timeout: 12000 });
+export const api = axios.create({
+  baseURL: import.meta.env.VITE_API_URL || "/api",
+  timeout: 12000,
+});
 api.interceptors.request.use((config) => {
   if (account.session)
     config.headers.Authorization = "Bearer " + account.session.token;
@@ -67,8 +70,7 @@ export function useData<T>(path: string) {
   useEffect(() => {
     let alive = true;
     set({ path });
-    api
-      .get<T>(path)
+    read<T>(path)
       .then((r) => {
         if (alive) set({ path, data: r.data });
       })
@@ -83,4 +85,15 @@ export function useData<T>(path: string) {
     ...(result.path === path ? result : {}),
     refresh: () => update((v) => v + 1),
   };
+}
+
+export const catalogOnly =
+  import.meta.env.MODE === "pages" && !import.meta.env.VITE_API_URL;
+async function read<T>(path: string) {
+  if (!catalogOnly) return api.get<T>(path);
+  const { default: tours } = await import("./public-tours.json");
+  if (path === "/tours") return { data: tours as T };
+  const tour = tours.find((t) => path === "/tours/" + t.id);
+  if (!tour) throw Error("Тур не найден");
+  return { data: { ...tour, reviews: [] } as T };
 }

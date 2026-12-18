@@ -17,7 +17,10 @@ export default function Profile({ email }: { email: string }) {
         <Spin />
       ) : !data.length ? (
         <Empty description="У вас пока нет поездок">
-          <Button type="primary" href="/tours">
+          <Button
+            type="primary"
+            href={import.meta.env.BASE_URL === "/" ? "/tours" : "#/tours"}
+          >
             Выбрать тур
           </Button>
         </Empty>
