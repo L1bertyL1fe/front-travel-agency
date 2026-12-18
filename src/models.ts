@@ -1,5 +1,22 @@
 export type Review = { id: number; rating: number; text: string };
+export const meals = {
+  none: "Без питания",
+  breakfast: "Только завтраки",
+  half: "Завтрак и ужин",
+  full: "Трёхразовое питание",
+  all: "Всё включено",
+};
+export const mealOptions = Object.entries(meals).map(([value, label]) => ({
+  value,
+  label,
+}));
 export type Tour = {
+  hotel: string;
+  stars: number;
+  nights: number;
+  adults: number;
+  flight: boolean;
+  meal: keyof typeof meals;
   id: number;
   title: string;
   country: string;

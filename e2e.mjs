@@ -13,6 +13,9 @@ const db = new DatabaseSync(file);
 db.exec(
   readFileSync(cwd + "/prisma/migrations/001_init/migration.sql", "utf8"),
 );
+db.exec(
+  readFileSync(cwd + "/prisma/migrations/002_package/migration.sql", "utf8"),
+);
 db.close();
 const env = {
   ...process.env,
@@ -71,6 +74,7 @@ try {
   await expect(page.getByText("Огни Токио", { exact: true })).toBeVisible();
   await click("Добавить тур");
   await fill("Название", "Рим");
+  await fill("Название отеля", "Roma Park");
   await fill("Страна", "Италия");
   await fill("Цена, ₽", "35000");
   await fill("Ссылка на фото", "https://example.org/a.jpg");

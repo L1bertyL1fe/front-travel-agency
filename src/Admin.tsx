@@ -1,3 +1,5 @@
+import { Row, Col, Select, Checkbox } from "antd";
+import { mealOptions } from "./models";
 import { demo } from "./demo";
 import Orders from "./Orders";
 import {
@@ -103,7 +105,14 @@ function Tours() {
         {item && (
           <Form
             layout="vertical"
-            initialValues={item}
+            initialValues={{
+              stars: 4,
+              nights: 7,
+              adults: 2,
+              meal: "breakfast",
+              flight: false,
+              ...item,
+            }}
             onFinish={(values) =>
               run(async () => {
                 if (item.id) await api.patch("/tours/" + item.id, values);
@@ -126,6 +135,63 @@ function Tours() {
               rules={[{ required: true, whitespace: true }]}
             >
               <Input maxLength={100} />
+            </Form.Item>
+            <Form.Item
+              name="hotel"
+              label="Название отеля"
+              rules={[{ required: true, whitespace: true }]}
+            >
+              <Input maxLength={120} />
+            </Form.Item>
+            <Row gutter={12}>
+              <Col span={8}>
+                <Form.Item
+                  name="stars"
+                  label="Звёзды"
+                  rules={[{ required: true }]}
+                >
+                  <Select
+                    options={[1, 2, 3, 4, 5].map((value) => ({
+                      value,
+                      label: value + " ★",
+                    }))}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="nights"
+                  label="Ночей"
+                  rules={[{ required: true }]}
+                >
+                  <InputNumber
+                    style={{ width: "100%" }}
+                    min={1}
+                    max={365}
+                    precision={0}
+                  />
+                </Form.Item>
+              </Col>
+              <Col span={8}>
+                <Form.Item
+                  name="adults"
+                  label="Взрослых"
+                  rules={[{ required: true }]}
+                >
+                  <InputNumber
+                    style={{ width: "100%" }}
+                    min={1}
+                    max={20}
+                    precision={0}
+                  />
+                </Form.Item>
+              </Col>
+            </Row>
+            <Form.Item name="meal" label="Питание" rules={[{ required: true }]}>
+              <Select options={mealOptions} />
+            </Form.Item>
+            <Form.Item name="flight" valuePropName="checked">
+              <Checkbox>Перелёт включён</Checkbox>
             </Form.Item>
             <Form.Item
               name="price"

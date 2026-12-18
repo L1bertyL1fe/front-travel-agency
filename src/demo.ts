@@ -1,3 +1,53 @@
+const packages = [
+  {
+    hotel: "Maison Lumière",
+    stars: 3,
+    nights: 2,
+    meal: "breakfast",
+    flight: false,
+    adults: 2,
+  },
+  {
+    hotel: "Casa del Porto",
+    stars: 3,
+    nights: 4,
+    meal: "none",
+    flight: true,
+    adults: 2,
+  },
+  {
+    hotel: "Coral Lagoon Resort",
+    stars: 5,
+    nights: 7,
+    meal: "all",
+    flight: true,
+    adults: 2,
+  },
+  {
+    hotel: "Palazzo Laguna",
+    stars: 4,
+    nights: 3,
+    meal: "breakfast",
+    flight: true,
+    adults: 1,
+  },
+  {
+    hotel: "Shibuya City View",
+    stars: 4,
+    nights: 5,
+    meal: "full",
+    flight: false,
+    adults: 2,
+  },
+  {
+    hotel: "Aegean Blue Suites",
+    stars: 5,
+    nights: 4,
+    meal: "half",
+    flight: true,
+    adults: 2,
+  },
+];
 export const demo = [
   {
     title: "Париж за выходные",
@@ -53,4 +103,4 @@ export const demo = [
     image:
       "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=1000&q=80",
   },
-];
+].map((tour, i) => ({ ...tour, ...packages[i] }));
