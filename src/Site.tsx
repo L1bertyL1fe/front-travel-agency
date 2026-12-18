@@ -15,7 +15,8 @@ import Login from "./Login";
 import "./style.css";
 import Catalog from "./Catalog";
 import Details from "./Details";
-// pages
+import Profile from "./Profile";
+
 export default observer(function Site() {
   const user = account.session?.user;
   const { pathname } = useLocation();
@@ -54,11 +55,14 @@ export default observer(function Site() {
           />
           <Route
             path="/profile"
-            element={user ? <h2>{user.email}</h2> : <Navigate to="/login" />}
+            element={
+              user ? <Profile email={user.email} /> : <Navigate to="/login" />
+            }
           />
           <Route path="/" element={<Catalog home />} />
           <Route path="/tours" element={<Catalog />} />
           <Route path="/tours/:id" element={<Details />} />
+
           <Route
             path="*"
             element={
