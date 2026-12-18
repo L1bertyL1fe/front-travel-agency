@@ -1,3 +1,69 @@
-export default function Site() {
-  return <h1>TravelGo</h1>;
-}
+import {
+  Link,
+  NavLink,
+  Routes,
+  Route,
+  Navigate,
+  useLocation,
+} from "react-router-dom";
+import { observer } from "mobx-react-lite";
+import { CompassFilled, LogoutOutlined, UserOutlined } from "@ant-design/icons";
+import { Button, Result } from "antd";
+import { useEffect } from "react";
+import { account } from "./api";
+import Login from "./Login";
+import "./style.css";
+// pages
+export default observer(function Site() {
+  const user = account.session?.user;
+  const { pathname } = useLocation();
+  useEffect(() => window.scrollTo(0, 0), [pathname]);
+  return (
+    <>
+      <header>
+        <nav>
+          <Link className="brand" to="/">
+            <CompassFilled />
+            TravelGo
+          </Link>
+          <NavLink to="/">Главная</NavLink>
+          <NavLink to="/tours">Туры</NavLink>
+          {user?.admin && <NavLink to="/admin">Управление</NavLink>}
+          <Link className="account" to={user ? "/profile" : "/login"}>
+            <UserOutlined /> {user ? "Мои поездки" : "Войти"}
+          </Link>
+          {user && (
+            <Button
+              aria-label="Выйти"
+              type="text"
+              icon={<LogoutOutlined />}
+              onClick={() => account.save(null)}
+            />
+          )}
+        </nav>
+      </header>
+      <main>
+        <Routes>
+          <Route
+            path="/login"
+            element={user ? <Navigate to="/profile" replace /> : <Login />}
+          />
+          <Route path="/" element={<Navigate to="/login" replace />} />
+          <Route
+            path="/profile"
+            element={user ? <h2>{user.email}</h2> : <Navigate to="/login" />}
+          />
+          <Route
+            path="*"
+            element={
+              <Result
+                title="Страница не найдена"
+                extra={<Link to="/">На главную</Link>}
+              />
+            }
+          />
+        </Routes>
+      </main>
+    </>
+  );
+});
