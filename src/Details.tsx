@@ -1,3 +1,4 @@
+import Package, { guests } from "./Package";
 import "./detail.css";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { Button, Form, Input, Rate, Spin, Alert, App } from "antd";
@@ -41,7 +42,10 @@ export default function Details() {
           <p>{t.description}</p>
         </section>
         <aside className="panel">
-          <h2>{price(t.price)}</h2>
+          <h2>
+            {price(t.price)} <small>{guests(t.adults)}</small>
+          </h2>
+          <Package tour={t} />
           {account.session ? (
             <Form
               layout="vertical"

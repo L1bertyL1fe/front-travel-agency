@@ -1,3 +1,4 @@
+import Package, { guests } from "./Package";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Empty, Input, Spin, Alert } from "antd";
 import { EnvironmentOutlined, SearchOutlined } from "@ant-design/icons";
@@ -86,7 +87,13 @@ export default function Catalog({ home = false }: { home?: boolean }) {
                   <EnvironmentOutlined /> {t.country}
                 </small>
                 <h3>{t.title}</h3>
-                <b>{price(t.price)}</b>
+                <Package tour={t} />
+                <footer className="package-price">
+                  <span>
+                    <b>{price(t.price)}</b> <small>{guests(t.adults)}</small>
+                  </span>
+                  <em>Подробнее</em>
+                </footer>
               </div>
             </Link>
           ))}
